@@ -4,7 +4,7 @@
 
 Build local search over a large English text collection, find near duplicates, or compare tone using the same stored record. MP-HDC runs offline on Windows x64 after setup and needs no GPU, PyTorch, or CUDA.
 
-[Download the Windows model](https://github.com/DanielStrandt/MP-HDC-V20/releases/latest) · [Explore the benchmark results](BENCHMARK.md) · [MIT License](LICENSE)
+[Download the Windows model](https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/latest) · [Explore the benchmark results](BENCHMARK.md) · [MIT License](LICENSE)
 
 ## One embedding, four ways to compare text
 
@@ -25,7 +25,7 @@ MP-HDC led both Potion baselines on all eight semantic similarity tasks in the s
 
 ## Try it locally
 
-Download and extract the Windows package from the [release page](https://github.com/DanielStrandt/MP-HDC-V20/releases/latest). Open PowerShell in the extracted folder with **CPython 3.10** and the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) installed.
+Download and extract the Windows package from the [release page](https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/latest). Open PowerShell in the extracted folder with **CPython 3.10** and the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) installed.
 
 ```powershell
 python -m pip install -r requirements.txt

@@ -2,7 +2,7 @@
 
 The downloadable inference archive and checksum are produced by
 `./build_release.ps1` in `dist/`. The `v20.0.0` release is published at
-https://github.com/DanielStrandt/MP-HDC-V20/releases/tag/v20.0.0.
+https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/tag/v20.0.0.
 
 1. Confirm that the copyright holder can license the learned weights, tokenizer,
    source code, and authored knowledge assets under MIT. The paper notes
