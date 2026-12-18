@@ -190,8 +190,8 @@
       "sha256": "549f0a5498cf513ba7df0045fb80d48b923490b7667ffcc4ce5967c04bf63de0"
     },
     "README.md": {
-      "bytes": 4287,
-      "sha256": "b60e28227e1d9f6cc5b97fbf01d2b7bd39f64e37fa2202e613009d47dc14c50d"
+      "bytes": 5258,
+      "sha256": "f9226f6a66e4625bac736c121150fe57b023f4c141684a07ff142de5d3f90985"
     },
     "release.json": {
       "bytes": 6743,
@@ -218,5 +218,5 @@
       "sha256": "ccb103ccc97826832f1e46b7a4791f484e36b36398313943e5e7397736135162"
     }
   },
-  "total_bytes": 25620892
+  "total_bytes": 25621863
 }

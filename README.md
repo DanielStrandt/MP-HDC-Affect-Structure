@@ -1,31 +1,42 @@
 # MP-HDC Affect & Structure
 
-**Fast CPU search and four ways to compare text in a single 640-byte embedding.**
+**Search half a million documents on one CPU thread. Get the top 10 in about 16 ms.**
 
-Build local search over a large English text collection, find near duplicates, or compare tone using the same stored record. MP-HDC runs offline on Windows x64 after setup and needs no GPU, PyTorch, or CUDA.
+If you're building search for a help center, a collection of support tickets, or a private document archive, MP-HDC is built for the part your users feel every time they type a query. It finds matches even when people use different words, and a million embeddings take **640 MB** before index overhead. Once installed, the model runs offline on Windows with no GPU.
 
-[Download the Windows model](https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/latest) · [Explore the benchmark results](BENCHMARK.md) · [MIT License](LICENSE)
+[**Download the Windows model**](https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/latest) · [Quick start](#try-it-on-your-own-text) · [MIT License](LICENSE)
 
-## One embedding, four ways to compare text
+## How it compares
 
-MP-HDC Affect & Structure builds on the learned semantic planes of [MP-HDC V4.5](https://github.com/DanielStrandt/MP-HDC). It adds lexical matching for retrieval and gives affect and local word order their own fields. A full record stores 32 quantized sentiment and emotion features alongside a 768-bit sketch of local text structure. The same record can support different scoring profiles as your application changes.
+Here's what happened when MP-HDC and two Model2Vec Potion baselines searched the same **522,931 Quora questions**. Each used one CPU thread and searched an index already in memory. The timings include encoding the query.
 
-| If you want to… | Use |
+| | MP-HDC | Potion Base 8M | Potion Base 32M |
+| --- | ---: | ---: | ---: |
+| Exact search, median time to top 10 ↓ | **15.69 ms** | 27.17 ms | 47.26 ms |
+| Raw embedding size per document ↓ | **640 B** | 1,024 B | 2,048 B |
+| Raw embedding storage per million documents ↓ | **640 MB** | 1,024 MB | 2,048 MB |
+| Quora search quality, nDCG@10 × 100 ↑ | 81.34 | 80.59 | **81.99** |
+
+Compared with Potion Base 32M on this test, MP-HDC got results back **3× as fast** and used **about a third of the embedding storage**, with Quora ranking quality within **0.65 points** on a 100-point scale. The optional approximate search cut the median to **9.88 ms**, with a **0.004-point** change in Quora nDCG@10. [Timing data](testing/retrieval_speed.csv) · [Quality data](testing/quality_scores.csv)
+
+**Choose it when people search the same collection more often than you rebuild it.** MP-HDC took longer to encode the collection than either Potion model in this run. On the broader selected evaluation it led both baselines on all eight semantic similarity tasks and on mean retrieval quality across seven corpora. Potion scored higher on average across the three additional tasks. The historical suite has training or development exposure. [Benchmark setup and limitations](BENCHMARK.md)
+
+## Why Affect & Structure?
+
+Imagine working through a support inbox. First you need to find tickets about the same issue. Then you might want to find similar reactions or flag likely duplicates. MP-HDC gives you four ways to score the same full embedding, so you can store it once and choose what counts as a match.
+
+| What you're building | What MP-HDC gives you |
 | --- | --- |
-| Compare meaning across different wording | **Semantic** similarity |
-| Rank search results using meaning and term specificity | **Retrieval** |
-| Compare sentiment and emotion signals | **Affect** similarity |
-| Compare near duplicates using meaning and local word order | **Duplicate** similarity |
+| **Search for answers** | The retrieval profile combines meaning with word and character matches. Try asking about the cost of a mortgage and finding an article titled *Interest rates and fees for home loans*. |
+| **Group related text** | The semantic profile compares meaning across different wording. Use it to group similar questions or surface related articles. |
+| **Find similar reactions** | The affect profile includes sentiment and emotion signals. In the runnable example below, *I'm thrilled we made it!* scores **0.54** against *I'm glad it worked out* and **0.15** against *I'm furious it failed*. |
+| **Review possible duplicates** | The duplicate profile weighs local word order. *The buyer paid the seller* and *The seller paid the buyer* score **0.94** with semantic similarity and **0.82** with the duplicate profile. Use that score to rank pairs for review. |
 
-## How it performs
+The learned meaning representation comes from [MP-HDC V4.5](https://github.com/DanielStrandt/MP-HDC). This model adds lexical matching, 32 sentiment and emotion features, and a compact record of local word order within the 640-byte embedding.
 
-On a resident index of **522,931 Quora documents**, median single-threaded query-to-top-10 time was **15.69 ms** for exact MP-HDC search, compared with **27.17 ms** for Potion Base 8M and **47.26 ms** for Potion Base 32M. MP-HDC’s approximate progressive search took **9.88 ms**, with a 0.004-point decrease in nDCG@10 on the 0–100 scale. At one million documents, the raw embedding payload is **640 MB** before index overhead, about **69% smaller** than Potion Base 32M’s native FP32 payload. [Retrieval measurements](testing/retrieval_speed.csv)
+## Try it on your own text
 
-MP-HDC led both Potion baselines on all eight semantic similarity tasks in the selected evaluation and on mean retrieval quality across seven corpora. Potion led on average across the three additional tasks and encoded documents faster. The historical suite has training or development exposure, so the results are most useful as a starting point for testing your own collection. [Benchmark protocol and results](BENCHMARK.md)
-
-## Try it locally
-
-Download and extract the Windows package from the [release page](https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/latest). Open PowerShell in the extracted folder with **CPython 3.10** and the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) installed.
+Extract the [Windows x64 download](https://github.com/DanielStrandt/MP-HDC-Affect-Structure/releases/latest). Open PowerShell in that folder with **CPython 3.10** and the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) installed.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -33,7 +44,7 @@ python mphdc.py --smoke
 python demo.py
 ```
 
-Try a query that uses different words from the matching document:
+Start with two entries, then swap in your own list and query.
 
 ```python
 from mphdc import Runtime
@@ -46,18 +57,13 @@ documents = [
 with Runtime() as model:
     index = model.build_index(model.encode_retrieval(documents))
     matches = model.search("What does it cost to borrow for a mortgage?", index, k=1)
-    print(documents[matches[0]])
+    print(documents[matches[0]])  # Interest rates and fees for home loans
 
-    # Use full records when you want affect or duplicate similarity.
     reference = model.encode(["I'm thrilled we made it!"])
-    tones = model.encode(["I'm glad it worked out.", "I'm furious it failed."])
-    print(model.similarity(reference, tones, family="affect"))
+    reactions = model.encode(["I'm glad it worked out.", "I'm furious it failed."])
+    print(model.similarity(reference, reactions, family="affect").round(2))  # [0.54 0.15]
 ```
 
-## Choose the right mode
+Use `encode_retrieval()` when you just need search. Use `encode()` when you also want affect or duplicate scores. Search is exact by default. Pass `candidates=500` to try approximate ranking on your own index. The model is English-oriented and reads bounded input prefixes, so split long documents into passages before indexing.
 
-- **Repeated queries over an existing index:** use `encode_retrieval()` and `search()`. Search ranks exactly by default. Pass `candidates=500` to try approximate progressive ranking.
-- **Affect or duplicate comparison:** use `encode()` and `similarity()` with the corresponding profile. These profiles need full records. Use the supplied scorers because the affect field stores ordered levels.
-- **Deployment:** the packaged runtime targets Windows x64 and CPython 3.10. The model is English-oriented and uses bounded input prefixes. Chunk long documents before indexing.
-
-The [benchmark runner and protocol](BENCHMARK.md) document the evaluation and its limits. The code, weights, and authored inference assets are released under the [MIT License](LICENSE). See [NOTICE](NOTICE) for third-party material.
+The code, weights, and authored assets are available under the [MIT License](LICENSE). [Third-party notices](NOTICE)
