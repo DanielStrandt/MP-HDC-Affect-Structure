@@ -1,0 +1,337 @@
+{
+  "name": "mphdc",
+  "model": {
+    "model_id": "36c28e60a779ebd6ac6102e787e5a3a4e848e588145db30bcfb559a994a19ea2",
+    "bytes_per_embedding": 640,
+    "weights_array_bytes": 34629261,
+    "native_dictionary_payload_bytes": 5080046,
+    "settings": {
+      "threads": 1,
+      "batch": 128,
+      "seed": 42,
+      "prune_heads": true,
+      "heads": "numpy",
+      "tokenizer_mode": "original",
+      "query_caps": [
+        128,
+        128
+      ],
+      "document_caps": [
+        192,
+        384
+      ],
+      "structure_seed": 20020,
+      "structure_weight": 0.5,
+      "progressive_candidates": 500
+    },
+    "model_parameters": 15023616
+  },
+  "process_rss_before_load_bytes": 33882112,
+  "rss_after_model_load_bytes": 87404544,
+  "rss_after_workload_bytes": 94212096,
+  "process_peak_rss_bytes": 112271360,
+  "model_load_seconds": 0.462563700042665,
+  "modes": {
+    "fast_retrieval": {
+      "short": {
+        "single_query": {
+          "samples": 128,
+          "p50_us": 242.45,
+          "p95_us": 346.75499999999977,
+          "p99_us": 379.84900000000005,
+          "mean_us": 258.77578125,
+          "min_us": 224.4
+        },
+        "document_batches": {
+          "1": {
+            "samples": 3,
+            "p50_us": 32681.9,
+            "p95_us": 33604.49,
+            "p99_us": 33686.498,
+            "mean_us": 32994.6,
+            "min_us": 32594.9,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 3916.540959980907,
+            "bytes_per_embedding": 640
+          },
+          "32": {
+            "samples": 3,
+            "p50_us": 13478.9,
+            "p95_us": 13630.37,
+            "p99_us": 13643.834,
+            "mean_us": 13450.533333333335,
+            "min_us": 13225.5,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 9496.323883996469,
+            "bytes_per_embedding": 640
+          },
+          "128": {
+            "samples": 3,
+            "p50_us": 12316.0,
+            "p95_us": 13099.81,
+            "p99_us": 13169.482,
+            "mean_us": 12596.233333333332,
+            "min_us": 12285.8,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 10392.98473530367,
+            "bytes_per_embedding": 640
+          }
+        },
+        "words_mean": 9.1875,
+        "characters_mean": 51.46875
+      },
+      "medium": {
+        "single_query": {
+          "samples": 128,
+          "p50_us": 476.04999999999995,
+          "p95_us": 606.985,
+          "p99_us": 682.916,
+          "mean_us": 497.303125,
+          "min_us": 434.8
+        },
+        "document_batches": {
+          "1": {
+            "samples": 3,
+            "p50_us": 62219.0,
+            "p95_us": 63113.78,
+            "p99_us": 63193.316,
+            "mean_us": 62523.666666666664,
+            "min_us": 62138.8,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 2057.249393272152,
+            "bytes_per_embedding": 640
+          },
+          "32": {
+            "samples": 3,
+            "p50_us": 40253.3,
+            "p95_us": 40661.27,
+            "p99_us": 40697.534,
+            "mean_us": 40325.299999999996,
+            "min_us": 40016.0,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 3179.8635142957223,
+            "bytes_per_embedding": 640
+          },
+          "128": {
+            "samples": 3,
+            "p50_us": 38277.8,
+            "p95_us": 39096.89,
+            "p99_us": 39169.698000000004,
+            "mean_us": 38567.26666666667,
+            "min_us": 38236.1,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 3343.9748365893543,
+            "bytes_per_embedding": 640
+          }
+        },
+        "words_mean": 65.875,
+        "characters_mean": 479.2109375
+      },
+      "long": {
+        "single_query": {
+          "samples": 128,
+          "p50_us": 1086.4,
+          "p95_us": 1452.35,
+          "p99_us": 1761.319,
+          "mean_us": 1142.1593750000002,
+          "min_us": 993.7
+        },
+        "document_batches": {
+          "1": {
+            "samples": 3,
+            "p50_us": 153206.4,
+            "p95_us": 154000.38,
+            "p99_us": 154070.956,
+            "mean_us": 151820.4,
+            "min_us": 148166.2,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 835.4742360632455,
+            "bytes_per_embedding": 640
+          },
+          "32": {
+            "samples": 3,
+            "p50_us": 121618.5,
+            "p95_us": 121642.08,
+            "p99_us": 121644.17599999999,
+            "mean_us": 121532.59999999999,
+            "min_us": 121334.6,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 1052.47145787853,
+            "bytes_per_embedding": 640
+          },
+          "128": {
+            "samples": 3,
+            "p50_us": 118920.0,
+            "p95_us": 119270.28,
+            "p99_us": 119301.416,
+            "mean_us": 118707.8,
+            "min_us": 117894.2,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 1076.3538513286244,
+            "bytes_per_embedding": 640
+          }
+        },
+        "words_mean": 292.84375,
+        "characters_mean": 2193.265625
+      }
+    },
+    "full_typed": {
+      "short": {
+        "single_query": {
+          "samples": 128,
+          "p50_us": 747.2,
+          "p95_us": 1054.1549999999993,
+          "p99_us": 1139.763,
+          "mean_us": 779.80546875,
+          "min_us": 581.8
+        },
+        "document_batches": {
+          "1": {
+            "samples": 3,
+            "p50_us": 90070.8,
+            "p95_us": 92317.92,
+            "p99_us": 92517.664,
+            "mean_us": 90030.33333333333,
+            "min_us": 87452.6,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 1421.1042868499003,
+            "bytes_per_embedding": 640
+          },
+          "32": {
+            "samples": 3,
+            "p50_us": 60135.9,
+            "p95_us": 60311.219999999994,
+            "p99_us": 60326.804,
+            "mean_us": 59626.0,
+            "min_us": 58411.4,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 2128.512253080107,
+            "bytes_per_embedding": 640
+          },
+          "128": {
+            "samples": 3,
+            "p50_us": 57674.8,
+            "p95_us": 57801.159999999996,
+            "p99_us": 57812.392,
+            "mean_us": 57234.63333333333,
+            "min_us": 56213.9,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 2219.340162427958,
+            "bytes_per_embedding": 640
+          }
+        },
+        "words_mean": 9.1875,
+        "characters_mean": 51.46875
+      },
+      "medium": {
+        "single_query": {
+          "samples": 128,
+          "p50_us": 1774.7,
+          "p95_us": 2145.2,
+          "p99_us": 2412.783,
+          "mean_us": 1810.9156249999999,
+          "min_us": 1468.6
+        },
+        "document_batches": {
+          "1": {
+            "samples": 3,
+            "p50_us": 236646.3,
+            "p95_us": 240239.91,
+            "p99_us": 240559.342,
+            "mean_us": 235221.2666666667,
+            "min_us": 228378.3,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 540.8916175744138,
+            "bytes_per_embedding": 640
+          },
+          "32": {
+            "samples": 3,
+            "p50_us": 187835.0,
+            "p95_us": 189920.21,
+            "p99_us": 190105.562,
+            "mean_us": 188563.16666666666,
+            "min_us": 187702.6,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 681.4491441957036,
+            "bytes_per_embedding": 640
+          },
+          "128": {
+            "samples": 3,
+            "p50_us": 188915.1,
+            "p95_us": 189423.15,
+            "p99_us": 189468.31,
+            "mean_us": 188844.66666666666,
+            "min_us": 188139.3,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 677.5530383754395,
+            "bytes_per_embedding": 640
+          }
+        },
+        "words_mean": 65.875,
+        "characters_mean": 479.2109375
+      },
+      "long": {
+        "single_query": {
+          "samples": 128,
+          "p50_us": 4194.5,
+          "p95_us": 4976.749999999999,
+          "p99_us": 5180.983,
+          "mean_us": 4264.499218749999,
+          "min_us": 3682.1
+        },
+        "document_batches": {
+          "1": {
+            "samples": 3,
+            "p50_us": 546677.2,
+            "p95_us": 564049.45,
+            "p99_us": 565593.6499999999,
+            "mean_us": 552486.5666666667,
+            "min_us": 544802.8,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 234.14182995010586,
+            "bytes_per_embedding": 640
+          },
+          "32": {
+            "samples": 3,
+            "p50_us": 508377.2,
+            "p95_us": 509774.0,
+            "p99_us": 509898.16000000003,
+            "mean_us": 506930.8,
+            "min_us": 502486.0,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 251.78155117892777,
+            "bytes_per_embedding": 640
+          },
+          "128": {
+            "samples": 3,
+            "p50_us": 499523.4,
+            "p95_us": 504800.55000000005,
+            "p99_us": 505269.63,
+            "mean_us": 500008.2,
+            "min_us": 495114.3,
+            "texts_per_trial": 128,
+            "median_texts_per_second": 256.24425202102645,
+            "bytes_per_embedding": 640
+          }
+        },
+        "words_mean": 292.84375,
+        "characters_mean": 2193.265625
+      }
+    }
+  },
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "C:\\Users\\remli\\AppData\\Local\\Programs\\Python\\Python310\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "heavy_imports": [],
+  "workload_sha256": "374c06e33d0dfdbea9fdf2d7589d297a9abd49498a1ea956b805ee37d4c6127a",
+  "note": "Isolated process, CPU, warm single input and batch wall time. Native default caps. MP-HDC fast omits P5, full includes P5. Potion native output; retrieval timing separately includes normalization. Includes tokenizer and returned output; excludes load/download."
+}

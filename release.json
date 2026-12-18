@@ -1,0 +1,224 @@
+{
+  "format": "mphdc-final-v20-typed-p5-v1",
+  "model_id": "36c28e60a779ebd6ac6102e787e5a3a4e848e588145db30bcfb559a994a19ea2",
+  "identity": {
+    "checkpoint_sha256": "7836d030dd5993a69ad707afeb8e1e5b77ea4ecc495648f770e39d965cefbfc3",
+    "tokenizer_sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+    "source_sha256": "9a18efd373d2efd8515f45ebe6af65a509d5df525a85fd0ffb4661329410f4f3",
+    "idf_sha256": "d4d5b88f1120b7e461bcfc624e3e4412a37dd0f165f0d37517478c0d4b58c192",
+    "module_sha256": "080f8c823f1956298f4d94eac417f6f2690250ff7229b49201d07dc198223a3c",
+    "native_library_sha256": "9ff9ef954de6cb6cd7552d86aac388c191d629f010f480ade81b200ce68fab97",
+    "projection_seed": 0
+  },
+  "knowledge": {
+    "package": "vaderSentiment",
+    "version": "3.3.2",
+    "sha256": {
+      "vaderSentiment.py": "25cd814d23000b41c0e242d99960832c6620b3f1b844469173404500ce63206b",
+      "vader_lexicon.txt": "1ec9c6e9ee19aade328f8beb393a6afa71a5bb3acf7d3cc22d4ef568df374bf5",
+      "emoji_utf8_lexicon.txt": "b8d54223ae1ce22a3e12c1f745316b71678c328eb5f5d3063a842f37cfbe2823"
+    },
+    "license": "MIT; C.J. Hutto and contributors",
+    "source": "https://github.com/cjhutto/vaderSentiment",
+    "lexicon_entries": 7506,
+    "authored_emotion_terms": 483,
+    "authored_emotion_sha256": "ea19d93755e6d044d6cce144d136056ab6f9d891d42c5d056fba0a0bdf2e36d2",
+    "polarity_feature_names": [
+      "weighted_compound",
+      "mean_compound",
+      "positive_mass",
+      "negative_mass",
+      "subjectivity",
+      "positive_segment_fraction",
+      "negative_segment_fraction",
+      "peak_positive",
+      "peak_negative",
+      "compound_std",
+      "opening_compound",
+      "closing_compound",
+      "late_weighted_compound",
+      "absolute_compound",
+      "positive_balance",
+      "closing_minus_opening"
+    ],
+    "affect_feature_names": [
+      "weighted_compound",
+      "mean_compound",
+      "positive_mass",
+      "negative_mass",
+      "subjectivity",
+      "positive_segment_fraction",
+      "negative_segment_fraction",
+      "peak_positive",
+      "peak_negative",
+      "compound_std",
+      "opening_compound",
+      "closing_compound",
+      "late_weighted_compound",
+      "absolute_compound",
+      "positive_balance",
+      "closing_minus_opening",
+      "joy",
+      "sadness",
+      "anger",
+      "fear",
+      "disgust",
+      "surprise",
+      "affection",
+      "trust",
+      "shame_guilt",
+      "pride",
+      "relief",
+      "anticipation",
+      "coverage",
+      "negated_fraction",
+      "intensified_fraction",
+      "mixed_categories"
+    ],
+    "encoding": "uniform ordinal thermometer, 16 x 64 or 32 x 32 bits",
+    "cap_characters": 16000,
+    "maximum_chunks": 32
+  },
+  "model_parameters": 15023616,
+  "checkpoint_step": 460000,
+  "settings": {
+    "threads": 1,
+    "batch": 128,
+    "seed": 42,
+    "prune_heads": true,
+    "heads": "numpy",
+    "tokenizer_mode": "original",
+    "query_caps": [
+      128,
+      128
+    ],
+    "document_caps": [
+      192,
+      384
+    ],
+    "structure_seed": 20020,
+    "structure_weight": 0.5,
+    "progressive_candidates": 500
+  },
+  "typed_format": "p5-u8x32-affect-levels-plus-768-sign-bits-v1",
+  "embedding_bytes": 640,
+  "task_profiles": {
+    "STS14": "semantic",
+    "STS13": "semantic",
+    "STS16": "semantic",
+    "STS15": "semantic",
+    "BIOSSES": "semantic",
+    "STSBenchmark": "semantic",
+    "STS12": "semantic",
+    "SCIDOCS": "retrieval",
+    "AskUbuntuDupQuestions": "retrieval",
+    "SICK-R": "semantic",
+    "SprintDuplicateQuestions": "duplicate",
+    "EmotionClassification": "affect",
+    "NFCorpus": "retrieval",
+    "QuoraRetrieval": "retrieval",
+    "ImdbClassification": "affect",
+    "SciFact": "retrieval",
+    "TwentyNewsgroupsClustering": "semantic",
+    "FiQA2018": "retrieval",
+    "SummEval": "semantic",
+    "Banking77Classification": "semantic",
+    "ArguAna": "retrieval"
+  },
+  "profiles": {
+    "semantic": [
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    "retrieval": [
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "affect": [
+      1,
+      2,
+      0,
+      0,
+      2
+    ],
+    "duplicate": {
+      "P1": 1,
+      "P2": 2,
+      "structure_768_bits": 0.5
+    }
+  },
+  "benchmark_summary": {
+    "tasks": 21,
+    "means": {
+      "original": 58.91791923161976,
+      "matched": 59.335161744347836,
+      "hybrid": 60.392506420397055,
+      "potion32m": 58.923380786448874,
+      "final": 61.13658895471618
+    },
+    "lead_vs_potion32m": 2.2132081682673075,
+    "wins_vs_potion32m": 16,
+    "note": "Consolidated selected 21-task average using original official V15, V19 and V20 results; not a newly executed full suite or full MTEB leaderboard score. Family policies are fixed from the development gates. Previous benchmark exposure is not independent generalization."
+  },
+  "distribution": "MP-HDC V20 inference-only",
+  "exporter_version": "mphdc-inference-export-1.0.0",
+  "weights_array_bytes": 34629261,
+  "learned_config": {
+    "vocab_size": 29528,
+    "width": 448,
+    "bottleneck": 256,
+    "pad_id": 0,
+    "unk_id": 1,
+    "anchor_mix": 0.0
+  },
+  "lexical_config": {
+    "word": {
+      "fallback": 2.8284271247461903,
+      "seed": 0,
+      "terms": 112525
+    },
+    "char": {
+      "fallback": 2.8284271247461903,
+      "seed": 784938,
+      "terms": 25023
+    }
+  },
+  "paths": {
+    "weights": "model.npz",
+    "tokenizer": "tokenizer.json",
+    "native_library": "native/mphdc_v14_38988f82c85f678d600b.dll"
+  },
+  "dependency_versions": {
+    "vaderSentiment": "3.3.2",
+    "requests": "2.32.3",
+    "certifi": "2024.12.14",
+    "urllib3": "2.8.0",
+    "idna": "3.20",
+    "charset-normalizer": "3.5.2",
+    "threadpoolctl": "3.8.0",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.0",
+    "typing_extensions": "4.16.0",
+    "tqdm": "4.67.1",
+    "colorama": "0.4.6",
+    "PyYAML": "6.0.2",
+    "packaging": "25.0",
+    "fsspec": "2024.5.0",
+    "filelock": "3.32.7",
+    "numpy": "2.2.6"
+  },
+  "portable": false,
+  "source_archive_smoke_sha256": "3f193039e4ed751f82172c69cc27ceb888a3ab42985b4bea102af251c0e8b88e",
+  "critical_sha256": {
+    "model.npz": "72f14ada35ca217701418e338d520f802956285a965900318b0ce3361f7bd010",
+    "tokenizer.json": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+    "native/mphdc_v14_38988f82c85f678d600b.dll": "9ff9ef954de6cb6cd7552d86aac388c191d629f010f480ade81b200ce68fab97",
+    "mphdc.py": "5b0af65f969f1b820c0928ecff174fa05a4f4bea75f8224161310f0845f0f37c"
+  }
+}

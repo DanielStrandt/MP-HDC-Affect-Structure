@@ -1,0 +1,40 @@
+{
+  "name": "potion32m",
+  "potion": {
+    "repo": "minishlab/potion-base-32M",
+    "revision": "1e5a03f8eeb2c98b928fbbd846f22f816360919f",
+    "snapshot": "E:\\downloads\\.knowledge_cache\\v15_models\\models--minishlab--potion-base-32M\\snapshots\\1e5a03f8eeb2c98b928fbbd846f22f816360919f",
+    "files": {
+      "config.json": {
+        "bytes": 202,
+        "sha256": "63c00d90824c832c04ec1d02b6a983fb90489bf049f29fbff15ba481b8a432ee"
+      },
+      "model.safetensors": {
+        "bytes": 129210456,
+        "sha256": "99f6c33204c9231a7391871b7a3c91409b532c8f587a9ea44fc282303d8dec28"
+      },
+      "modules.json": {
+        "bytes": 278,
+        "sha256": "a68dcbed0429dcdd5bfdca92b0b03cc30d09122c0a3fcf4758787d4b244e45b2"
+      },
+      "special_tokens_map.json": {
+        "bytes": 134,
+        "sha256": "a9e8fb6f99fb0b8803f0e6942fdf4d95d6645204620b67dc3310a1024bcbac59"
+      },
+      "tokenizer.json": {
+        "bytes": 1493150,
+        "sha256": "7d75cbc54318138807c401b0f0c9721117c628b39de8e8e0edb6cb17e0ee7d18"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1431,
+        "sha256": "6725995e3ab3039857ff5bd99178a7cdf42863abb04449e7bb31feb1f55fe567"
+      },
+      "vocab.txt": {
+        "bytes": 492156,
+        "sha256": "4b3452e69455f96c6cfc1cdb212d3b7b1a3e9d2505ab6f61a50022f61467a6a3"
+      }
+    },
+    "snapshot_bytes": 131197807,
+    "weights_file_bytes": 129210456
+  }
+}

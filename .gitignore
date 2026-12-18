@@ -1,0 +1,11 @@
+/dist/
+/.knowledge_cache/
+/mphdc_inference_benchmark_results/
+/__pycache__/
+/*.pyc
+/native/msvc_redist/
+/.venv/
+/.mphdc_v15_env/
+/MP-HDC_V20_arXiv_Preprint.pdf
+/MP-HDC_V20_arXiv_Source.tar.gz
+/MP-HDC_V20_Paper/

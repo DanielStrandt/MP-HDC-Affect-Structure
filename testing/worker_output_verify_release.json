@@ -1,0 +1,13 @@
+{
+  "verified_files": 59,
+  "verified_bytes": 27589900,
+  "model_id": "36c28e60a779ebd6ac6102e787e5a3a4e848e588145db30bcfb559a994a19ea2",
+  "probe_count": 36,
+  "packed_bytes": 640,
+  "reference_parity": "pass",
+  "search": "pass",
+  "profiles": "pass",
+  "weights_array_bytes": 34629261,
+  "native_dictionary_payload_bytes": 5080046,
+  "heavy_imports": 0
+}

@@ -1,0 +1,222 @@
+{
+  "format": "mphdc-inference-manifest-v1",
+  "files": {
+    "benchmark_mphdc_inference.py": {
+      "bytes": 49376,
+      "sha256": "3059f7a7e4c4e163f2ad29d35ebedf7540ab35402133a9f6e67adab82390edc9"
+    },
+    "BENCHMARK.md": {
+      "bytes": 1939,
+      "sha256": "bcedd41900a3f754919d9c4aac18bf50b69b1d86917a1f1c5b474efca0e1ee4f"
+    },
+    "build_release.ps1": {
+      "bytes": 5587,
+      "sha256": "7213c3b0db0febec849642d49d8928efc18140670904bc35489a185a6a542cbb"
+    },
+    "demo.py": {
+      "bytes": 629,
+      "sha256": "e3ac239a18e5a7f4b3b614b16aa2bbb74d9d50393f6dccf43ecbf687558a8064"
+    },
+    "dependency_notices/certifi/certifi-2024.12.14.dist-info/LICENSE": {
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+    },
+    "dependency_notices/certifi/certifi-2024.12.14.dist-info/METADATA": {
+      "bytes": 2274,
+      "sha256": "cfbd5e4464c5b33af8aac1de9d9fef1b615de5b57d3c15a62604a1b6173c2246"
+    },
+    "dependency_notices/charset-normalizer/charset_normalizer-3.5.2.dist-info/licenses/LICENSE": {
+      "bytes": 1092,
+      "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1"
+    },
+    "dependency_notices/charset-normalizer/charset_normalizer-3.5.2.dist-info/METADATA": {
+      "bytes": 47287,
+      "sha256": "49e955a09e1a159e0846872798006e8db7d518d8d70c637066fefdb08d3d9f7b"
+    },
+    "dependency_notices/colorama/colorama-0.4.6.dist-info/licenses/LICENSE.txt": {
+      "bytes": 1491,
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318"
+    },
+    "dependency_notices/colorama/colorama-0.4.6.dist-info/METADATA": {
+      "bytes": 17158,
+      "sha256": "7baed29eb50c3b29bdb33ff84e3177bf1bc05784f7685ecdcaa4471c7dd810cc"
+    },
+    "dependency_notices/filelock/filelock-3.32.7.dist-info/licenses/LICENSE": {
+      "bytes": 1088,
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+    },
+    "dependency_notices/filelock/filelock-3.32.7.dist-info/METADATA": {
+      "bytes": 2028,
+      "sha256": "8ca3e60f5144b556a3e5ed85cdf45ad708f28f1358be397ce9b052d8b450a363"
+    },
+    "dependency_notices/fsspec/fsspec-2024.5.0.dist-info/licenses/LICENSE": {
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    "dependency_notices/fsspec/fsspec-2024.5.0.dist-info/METADATA": {
+      "bytes": 11626,
+      "sha256": "27ed70f07dc6750aa241c1d2ba4329c9020dda09c597ba43cc71bb3ab090d606"
+    },
+    "dependency_notices/huggingface-hub/huggingface_hub-0.36.0.dist-info/LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "dependency_notices/huggingface-hub/huggingface_hub-0.36.0.dist-info/METADATA": {
+      "bytes": 14822,
+      "sha256": "26ce80563d3402f2935b7d881835b9b1a64d897dc2f986f52bf4114642de71ad"
+    },
+    "dependency_notices/idna/idna-3.20.dist-info/licenses/LICENSE.md": {
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+    },
+    "dependency_notices/idna/idna-3.20.dist-info/METADATA": {
+      "bytes": 7207,
+      "sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85"
+    },
+    "dependency_notices/numpy/numpy-2.2.6.dist-info/LICENSE.txt": {
+      "bytes": 47709,
+      "sha256": "14256cc3a2c9d32ac284da96b937feb44f72dd90bee2317ac3020166846ad99d"
+    },
+    "dependency_notices/numpy/numpy-2.2.6.dist-info/METADATA": {
+      "bytes": 60844,
+      "sha256": "229f3544b02805e0f6a12030e155d8a45fd3a4100b3291574175e6a76f20e1e1"
+    },
+    "dependency_notices/packaging/packaging-25.0.dist-info/licenses/LICENSE": {
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    "dependency_notices/packaging/packaging-25.0.dist-info/licenses/LICENSE.APACHE": {
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "dependency_notices/packaging/packaging-25.0.dist-info/licenses/LICENSE.BSD": {
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "dependency_notices/packaging/packaging-25.0.dist-info/METADATA": {
+      "bytes": 3281,
+      "sha256": "5b611a609c38fefc3d616bf45d20aec98fb7d53f245daca9e2c30fc85c7ac282"
+    },
+    "dependency_notices/pyyaml/PyYAML-6.0.2.dist-info/LICENSE": {
+      "bytes": 1101,
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+    },
+    "dependency_notices/pyyaml/PyYAML-6.0.2.dist-info/METADATA": {
+      "bytes": 2106,
+      "sha256": "f65c17a933ab5cfb6cfa32362e8e54c2e680628d21891034059aa3721d168c09"
+    },
+    "dependency_notices/requests/requests-2.32.3.dist-info/LICENSE": {
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "dependency_notices/requests/requests-2.32.3.dist-info/METADATA": {
+      "bytes": 4610,
+      "sha256": "658ee8454c1e2e76fb8c2127116f61156b3b22941b3559c00389dca70038581a"
+    },
+    "dependency_notices/threadpoolctl/threadpoolctl-3.8.0.dist-info/licenses/LICENSE": {
+      "bytes": 1508,
+      "sha256": "ecd5f3320c3064582c4ebd53e413d8cd3ee5bb85f039e4137a3e9d3497a43cd4"
+    },
+    "dependency_notices/threadpoolctl/threadpoolctl-3.8.0.dist-info/METADATA": {
+      "bytes": 29481,
+      "sha256": "029ce653dcfe225efdebe95d40c6539948bb7048d15de74bb8d9899c88a3de4f"
+    },
+    "dependency_notices/tokenizers/tokenizers-0.22.2.dist-info/METADATA": {
+      "bytes": 7428,
+      "sha256": "5ad9bccf21ae53d45f812703c80c7c03ecea300823655a2968f9e6778779bdb3"
+    },
+    "dependency_notices/tqdm/tqdm-4.67.1.dist-info/METADATA": {
+      "bytes": 57675,
+      "sha256": "688a1632df525a198fec52dcfefb1246d31eacee9c035aacac2d7eaf8d8ff669"
+    },
+    "dependency_notices/typing-extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE": {
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    "dependency_notices/typing-extensions/typing_extensions-4.16.0.dist-info/METADATA": {
+      "bytes": 3310,
+      "sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+    },
+    "dependency_notices/urllib3/urllib3-2.8.0.dist-info/licenses/LICENSE.txt": {
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    "dependency_notices/urllib3/urllib3-2.8.0.dist-info/METADATA": {
+      "bytes": 7389,
+      "sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4"
+    },
+    "dependency_notices/vadersentiment/vaderSentiment-3.3.2.dist-info/LICENSE.txt": {
+      "bytes": 1096,
+      "sha256": "74cfe41cdbf7f6925aeb4c18c148ec8db042540edb6739fd81069aa4e3c8b118"
+    },
+    "dependency_notices/vadersentiment/vaderSentiment-3.3.2.dist-info/METADATA": {
+      "bytes": 572,
+      "sha256": "7008caad7c57c886f98e23759a4b861bce9de249874c55b09aa6563041022579"
+    },
+    "final_scorecard.csv": {
+      "bytes": 3455,
+      "sha256": "616a3d92506a30256688e1283f7c02760969924335cfe88c8b21f581c3d2a662"
+    },
+    "INFERENCE_COMPLETE.json": {
+      "bytes": 625,
+      "sha256": "0e35b3960de6eaf16ca8426ab54eb5830cbd930cbe9e1ea38f9b0ace2eee1d2a"
+    },
+    "LICENSE": {
+      "bytes": 1072,
+      "sha256": "fdd4b02827c2242d1eac713cd80c73431809c3bcf579c724a71d20fe11fdf4d9"
+    },
+    "model.npz": {
+      "bytes": 24143874,
+      "sha256": "72f14ada35ca217701418e338d520f802956285a965900318b0ce3361f7bd010"
+    },
+    "mphdc.py": {
+      "bytes": 54507,
+      "sha256": "5b0af65f969f1b820c0928ecff174fa05a4f4bea75f8224161310f0845f0f37c"
+    },
+    "native/mphdc_native_v14.cpp": {
+      "bytes": 28585,
+      "sha256": "45746885aae5742400c4ffc39145650949e6e54f068142fa9fed8d50e8a6021a"
+    },
+    "native/mphdc_v14_38988f82c85f678d600b.dll": {
+      "bytes": 211968,
+      "sha256": "9ff9ef954de6cb6cd7552d86aac388c191d629f010f480ade81b200ce68fab97"
+    },
+    "NOTICE": {
+      "bytes": 669,
+      "sha256": "7ac1bd523d72716fcd81dfad6e35084a47f3e4c31e8dfd3f4396e756508f66c0"
+    },
+    "parity_probes.json": {
+      "bytes": 26577,
+      "sha256": "549f0a5498cf513ba7df0045fb80d48b923490b7667ffcc4ce5967c04bf63de0"
+    },
+    "README.md": {
+      "bytes": 4349,
+      "sha256": "20c3a9a2a6d5612e23d43a134980fc4803c1a587abf305433c0e1983f35607fb"
+    },
+    "release.json": {
+      "bytes": 6743,
+      "sha256": "ba3b7e6908229933ac42b25500b6ef9871d71454d5d962be7053c14599ccf4cd"
+    },
+    "requirements.txt": {
+      "bytes": 324,
+      "sha256": "6a12276b8ccf60f50c70eaea9e099aade040d77b4413341504f453f6944a8b39"
+    },
+    "run_demo.cmd": {
+      "bytes": 95,
+      "sha256": "531ee2c09952fb33d27ef194c7be8998fcc779343a90adcbb97f67522f398516"
+    },
+    "testing/evaluated_manifest.json": {
+      "bytes": 10433,
+      "sha256": "6b045d6399a9dd103968ebff2a4efca6bd070f58fb26e1961bad8893b93b6e22"
+    },
+    "tokenizer.json": {
+      "bytes": 683666,
+      "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50"
+    },
+    "verify_model.cmd": {
+      "bytes": 68,
+      "sha256": "ccb103ccc97826832f1e46b7a4791f484e36b36398313943e5e7397736135162"
+    }
+  },
+  "total_bytes": 25621010
+}

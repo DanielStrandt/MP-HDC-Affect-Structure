@@ -1,0 +1,14 @@
+MP-HDC V20
+Copyright 2026 Daniel Strandt
+
+The MP-HDC source code, model weights, and authored inference assets in this
+release are made available under the MIT License. See LICENSE.
+
+Third-party Python packages are installed separately and retain their own
+licenses. The dependency_notices directory contains the notices collected for
+the pinned inference dependencies. In particular, VADER sentiment data and
+code are by C. J. Hutto and contributors under the MIT License.
+
+The Microsoft Visual C++ runtime is not part of the downloadable release.
+Install the supported Microsoft Visual C++ Redistributable separately if it is
+not already present on the Windows host.
