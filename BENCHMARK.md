@@ -18,10 +18,10 @@ report. It downloads the two pinned Potion model revisions and public datasets
 unless they are already cached. The runner stores outputs and caches outside
 the model directory.
 
-From the parent directory of this release folder, run:
+From the repository root, run:
 
 ```powershell
-python .\MPHDC_INFERENCE\benchmark_mphdc_inference.py --model-dir .\MPHDC_INFERENCE
+python .\benchmark_mphdc_inference.py --model-dir .
 ```
 
 The runner checks the current release manifest before evaluating and creates

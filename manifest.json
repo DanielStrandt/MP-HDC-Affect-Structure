@@ -6,8 +6,8 @@
       "sha256": "3059f7a7e4c4e163f2ad29d35ebedf7540ab35402133a9f6e67adab82390edc9"
     },
     "BENCHMARK.md": {
-      "bytes": 1939,
-      "sha256": "bcedd41900a3f754919d9c4aac18bf50b69b1d86917a1f1c5b474efca0e1ee4f"
+      "bytes": 1883,
+      "sha256": "540bee54b44192b9785878e26c65b50442aad05d55053d730e21e0b63662815a"
     },
     "build_release.ps1": {
       "bytes": 5587,
@@ -190,8 +190,8 @@
       "sha256": "549f0a5498cf513ba7df0045fb80d48b923490b7667ffcc4ce5967c04bf63de0"
     },
     "README.md": {
-      "bytes": 4349,
-      "sha256": "20c3a9a2a6d5612e23d43a134980fc4803c1a587abf305433c0e1983f35607fb"
+      "bytes": 4261,
+      "sha256": "39597fc62d4368f2ea4eab0c96adaa7a6e501a23f85d524c77a026fe7cdfe232"
     },
     "release.json": {
       "bytes": 6743,
@@ -218,5 +218,5 @@
       "sha256": "ccb103ccc97826832f1e46b7a4791f484e36b36398313943e5e7397736135162"
     }
   },
-  "total_bytes": 25621010
+  "total_bytes": 25620866
 }

@@ -22,9 +22,10 @@ https://github.com/DanielStrandt/MP-HDC-V20/releases/tag/v20.0.0.
 
 ## Suggested release notes
 
-MP-HDC V20 is a Windows x64, CPU-native inference release with a 640-byte packed
-embedding record. The release includes the trained model, tokenizer, native
-kernel, Python API, source, verification probes, and MIT license.
+MP-HDC Affect & Structure is a CPU embedding model for Windows x64. Its 640-byte
+record supports semantic similarity, search, affect comparison, and near-duplicate
+matching. The release includes the trained model, tokenizer, native kernel,
+Python API, source, verification probes, and MIT license.
 
 Download `MP-HDC_V20_windows_x64.zip`, extract it, install the dependencies in
 `requirements.txt`, and run `python mphdc.py --smoke` before using `demo.py`.

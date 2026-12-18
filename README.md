@@ -1,10 +1,31 @@
-# MP-HDC V20 — inference-only distribution
+# MP-HDC Affect & Structure
 
-This release is derived from the verified final V20 archive. It contains the actual optimized learned integer tables and FP32 heads, frozen lexical projections, original tokenizer, native Windows x64 kernel, and exact affect/structure rules. No training code, original PyTorch checkpoint, CUDA libraries, benchmark datasets or competitor models are required for inference.
+**Fast CPU search and four ways to compare text in a single 640-byte embedding.**
 
-## Install and run
+Build local search over a large English text collection, find near duplicates, or compare tone using the same stored record. MP-HDC runs offline on Windows x64 after setup and needs no GPU, PyTorch, or CUDA.
 
-Windows x64, CPython 3.10 (tested source environment). A compatible Microsoft Visual C++ Redistributable and CPU are required. Install the [supported Microsoft redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if the runtime is not already installed. Extract the release ZIP and install the pinned inference dependencies into a clean environment:
+[Download the Windows model](https://github.com/DanielStrandt/MP-HDC-V20/releases/latest) · [Explore the benchmark results](BENCHMARK.md) · [MIT License](LICENSE)
+
+## One embedding, four ways to compare text
+
+MP-HDC Affect & Structure builds on the learned semantic planes of [MP-HDC V4.5](https://github.com/DanielStrandt/MP-HDC). It adds lexical matching for retrieval and gives affect and local word order their own fields. A full record stores 32 quantized sentiment and emotion features alongside a 768-bit sketch of local text structure. The same record can support different scoring profiles as your application changes.
+
+| If you want to… | Use |
+| --- | --- |
+| Compare meaning across different wording | **Semantic** similarity |
+| Rank search results using meaning and term specificity | **Retrieval** |
+| Compare sentiment and emotion signals | **Affect** similarity |
+| Compare near duplicates using meaning and local word order | **Duplicate** similarity |
+
+## How it performs
+
+On a resident index of **522,931 Quora documents**, median single-threaded query-to-top-10 time was **15.69 ms** for exact MP-HDC search, compared with **27.17 ms** for Potion Base 8M and **47.26 ms** for Potion Base 32M. MP-HDC’s approximate progressive search took **9.88 ms**, with a 0.004-point decrease in nDCG@10 on the 0–100 scale. At one million documents, the raw embedding payload is **640 MB** before index overhead, about **69% smaller** than Potion Base 32M’s native FP32 payload. [Retrieval measurements](testing/retrieval_speed.csv)
+
+MP-HDC led both Potion baselines on all eight semantic similarity tasks in the selected evaluation and on mean retrieval quality across seven corpora. Potion led on average across the three additional tasks and encoded documents faster. The historical suite has training or development exposure, so the results are most useful as a starting point for testing your own collection. [Benchmark protocol and results](BENCHMARK.md)
+
+## Try it locally
+
+Download and extract the Windows package from the [release page](https://github.com/DanielStrandt/MP-HDC-V20/releases/latest). Open PowerShell in the extracted folder with **CPython 3.10** and the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) installed.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -12,35 +33,31 @@ python mphdc.py --smoke
 python demo.py
 ```
 
-The package is offline after dependencies are installed. It does not download weights or data. Do not install torch, transformers, MTEB, or datasets for inference. The included MP-HDC DLL is Windows x64 only; native source is provided, but other platforms have not been validated. Microsoft runtime DLLs are not bundled.
-
-`python mphdc.py --verify` checks the release manifest; `python mphdc.py --smoke` also checks reference codes, scoring profiles, and native search. The GitHub release ZIP contains the complete model and can be used without cloning the repository. Its SHA-256 checksum is published alongside the ZIP.
-
-## Python API
+Try a query that uses different words from the matching document:
 
 ```python
 from mphdc import Runtime
 
+documents = [
+    "Interest rates and fees for home loans",
+    "How to train a dog to fetch",
+]
+
 with Runtime() as model:
-    documents = ["annual percentage rate and loan interest", "a dog chases a cat"]
-    codes = model.encode_retrieval(documents)
-    index = model.build_index(codes)
-    print(model.search("interest on a loan", index, k=2))
-    complete = model.encode(documents)
-    print(complete.packed.shape)  # (2, 640), uint8
-    print(model.similarity(complete, complete, family="semantic"))
-    # Classifier-ready vectors; these are temporary float arrays, not stored codes.
-    X = model.vectors(complete, family="affect")
+    index = model.build_index(model.encode_retrieval(documents))
+    matches = model.search("What does it cost to borrow for a mortgage?", index, k=1)
+    print(documents[matches[0]])
+
+    # Use full records when you want affect or duplicate similarity.
+    reference = model.encode(["I'm thrilled we made it!"])
+    tones = model.encode(["I'm glad it worked out.", "I'm furious it failed."])
+    print(model.similarity(reference, tones, family="affect"))
 ```
 
-Use `encode` for all intelligence fields; use `encode_retrieval` for speed (P5 is zero and cannot be used for affect or duplicate profiles). Query and document caps are 128/128 and 192/384 learned/lexical tokens, respectively. The default symmetric encoding uses document caps. `search(..., candidates=500)` uses approximate progressive retrieval; the default is exact. `save_codes` and `load_codes` preserve the model identifier and completeness metadata. Native search uses only P1-P4. Affect compares typed intensity values using L1 distance; duplicate uses the 768-bit structural field. Do not apply raw Hamming to the entire typed P5. Semantic profile: [1,2,0,0,0]. Retrieval: [1,2,2,1,0]. Affect: [1,2,0,0,2] after exact reconstruction. Duplicate: P1=1, P2=2, structure=0.5 (normalized separately).
+## Choose the right mode
 
-## Provenance and evaluation
+- **Repeated queries over an existing index:** use `encode_retrieval()` and `search()`. Search ranks exactly by default. Pass `candidates=500` to try approximate progressive ranking.
+- **Affect or duplicate comparison:** use `encode()` and `similarity()` with the corresponding profile. These profiles need full records. Use the supplied scorers because the affect field stores ordered levels.
+- **Deployment:** the packaged runtime targets Windows x64 and CPython 3.10. The model is English-oriented and uses bounded input prefixes. Chunk long documents before indexing.
 
-`final_scorecard.csv` contains the verified consolidated 21-task results, not a new independent full-suite run. The original V20 archive is the reproducibility backup, not part of this inference distribution. The output model ID and packed format are preserved. `parity_probes.json` contains synthetic authored probes and their expected archived output digests. FP32 bitwise equivalence may depend on NumPy/BLAS/platform; run the smoke test on the target host. The archive remains untouched.
-
-The exact benchmark runner and its original results are included in the repository. See [BENCHMARK.md](BENCHMARK.md) for the environment, reproduction command, historical manifest, and limits of the selected-task evaluation. Benchmark dependencies are separate from the inference dependencies.
-
-## License and third-party material
-
-The author's code, model weights, and authored inference assets are released under the MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Dependencies installed with pip retain their own licenses; their collected notices are in `dependency_notices/`. VADER is pinned to 3.3.2 (MIT, C. J. Hutto and contributors). The Microsoft Visual C++ runtime is installed separately under Microsoft's terms. No competitor weights, raw datasets, or training caches are included in the inference ZIP.
+The [benchmark runner and protocol](BENCHMARK.md) document the evaluation and its limits. The code, weights, and authored inference assets are released under the [MIT License](LICENSE). See [NOTICE](NOTICE) for third-party material.
